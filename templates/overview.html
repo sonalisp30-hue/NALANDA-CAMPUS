@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="strip">
+  <div><b>{{ stats.students }}</b><span>Students</span></div>
+  <div><b>{{ stats.subjects }}</b><span>Subjects</span></div>
+  <div><b>{{ stats.today ~ '%' if stats.today is not none else '–' }}</b><span>Present today</span></div>
+  <div><b>{{ stats.avg if stats.avg is not none else '–' }}</b><span>Average marks (of 100)</span></div>
+  {% if session.role == 'admin' %}
+  <div><b>{{ stats.messages }}</b><span><a href="{{ url_for('messages') }}">Messages</a></span></div>
+  <div><b>{{ stats.pending }}</b><span><a href="{{ url_for('approvals') }}">Waiting for approval</a></span></div>
+  {% endif %}
+</div>
+<div class="panel scroll">
+  <h2>Class summary</h2>
+  {% include 'summary_table.html' %}
+</div>
+{% endblock %}

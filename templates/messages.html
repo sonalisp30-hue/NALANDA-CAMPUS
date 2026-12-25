@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<div class="panel scroll">
+  <h2>Messages from the Contact us form</h2>
+  {% for m in rows %}
+  <div class="msgrow">
+    <div class="grow"><b>{{ m.subject }}</b><div class="meta">{{ m.name }} · {{ m.email }} · {{ m.created_at }}</div><p>{{ m.message }}</p></div>
+    <form method="post" action="{{ url_for('delete_message', mid=m.message_id) }}" data-confirm="Delete this message?"><button class="btn sm del">Delete</button></form>
+  </div>
+  {% else %}<p class="empty">No messages yet. They appear here when someone uses the Contact us form.</p>{% endfor %}
+</div>
+{% endblock %}

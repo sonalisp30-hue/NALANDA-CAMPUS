@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Portal login{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-side">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="">
+    <h2>Welcome back</h2>
+    <p>Sign in to see your marks, grades and attendance, or to manage student records.</p>
+  </div>
+  <div class="login-form">
+    <h2>Portal login</h2>
+    <form method="post">
+      <label>Student ID, faculty ID, username or email<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" name="remember"> Remember me on this computer</label>
+      <button class="btn">Sign in</button>
+    </form>
+    <p class="meta">Remember me keeps you signed in for 30 days. Tick it only on your own computer.</p>
+    <p class="meta">New here? <a href="{{ url_for('signup') }}">Create an account</a>. The administrator approves it before you can sign in.</p>
+  </div>
+</div>
+{% endblock %}

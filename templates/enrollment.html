@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Enrollment{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Enroll a student in a subject</h2>
+  <form method="post">
+    <div class="row">
+      <label>Student
+        <select name="student_id" required>{% for s in students %}<option value="{{ s.student_id }}">{{ s.student_id }} · {{ s.first_name }} {{ s.last_name }}</option>{% endfor %}</select>
+      </label>
+      <label>Subject
+        <select name="subject_id" required>{% for u in subjects %}<option value="{{ u.subject_id }}">{{ u.subject_name }} (sem {{ u.semester }})</option>{% endfor %}</select>
+      </label>
+    </div>
+    <button class="btn">Enroll student</button>
+  </form>
+</div>
+<div class="panel scroll">
+  <table>
+    <tr><th>Student</th><th>Subject</th><th class="num">Sem</th><th>Enrolled on</th><th></th></tr>
+    {% for e in rows %}
+    <tr>
+      <td>{{ e.student_id }} · {{ e.first_name }} {{ e.last_name }}</td><td>{{ e.subject_name }}</td>
+      <td class="num">{{ e.semester }}</td><td>{{ e.enrollment_date }}</td>
+      <td><form method="post" action="{{ url_for('delete_enrollment', eid=e.enrollment_id) }}" data-confirm="Remove this enrollment? Its marks and attendance are removed too."><button class="btn sm line">✕</button></form></td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="empty">No enrollments yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

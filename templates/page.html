@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block main %}
+{% for m in get_flashed_messages() %}<main><div class="flash">{{ m }}</div></main>{% endfor %}
+<section class="page-hero"><div>
+  <p class="crumbs"><a href="{{ url_for('home') }}">Home</a> / {{ page.title }}</p>
+  <h1>{{ page.title }}</h1><p>{{ page.intro }}</p>
+</div></section>
+<div class="inner">
+{% for s in page.sections %}
+<section class="block">
+  {% if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
+  {% if s.type == 'text' %}
+    {% for p in s.paras %}<p>{{ p }}</p>{% endfor %}
+  {% elif s.type == 'cards' %}
+    <div class="cards">
+    {% for c in s.cards %}
+      <article class="fcard">
+        <h3>{{ c.title }}</h3><p>{{ c.text }}</p>
+        {% if c.meta %}<ul class="chips">{% for m in c.meta %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+        {% if c.enquire %}<a class="btn sm" href="{{ url_for('contact', subject=c.enquire) }}">{{ c.cta or 'Enquire' }}</a>{% endif %}
+      </article>
+    {% endfor %}
+    </div>
+  {% elif s.type == 'table' %}
+    <div class="scroll pubtable"><table><tr>{% for h in s.head %}<th>{{ h }}</th>{% endfor %}</tr>
+    {% for r in s.rows %}<tr>{% for cell in r %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+    {% if s.note %}<p class="meta">{{ s.note }}</p>{% endif %}
+  {% elif s.type == 'steps' %}
+    <ol class="steps">{% for st in s.steps %}<li><b>{{ st.title }}</b><span>{{ st.text }}</span></li>{% endfor %}</ol>
+  {% endif %}
+</section>
+{% endfor %}
+<section class="cta-band slim"><div><h2>Have a question?</h2><p>We are happy to help with admissions, exams, scholarships and more.</p></div><div><a class="btn gold" href="{{ url_for('contact') }}">Contact us</a></div></section>
+</div>
+{% endblock %}

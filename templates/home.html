@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block main %}
+{% for m in get_flashed_messages() %}<main><div class="flash">{{ m }}</div></main>{% endfor %}
+<section class="hero" style="background-image:linear-gradient(90deg,rgba(15,33,66,.93) 0%,rgba(15,33,66,.78) 42%,rgba(15,33,66,.15) 100%),url('{{ url_for('static', filename=campus) }}')"><div>
+  <img class="crest" src="{{ url_for('static', filename='logo.svg') }}" alt="Nalanda Campus logo">
+  <small>College of Science, Commerce &amp; Management</small>
+  <h1>Reach the Zenith</h1>
+  <p>Nalanda Campus brings admissions-to-results records online, so students and faculty can see marks, attendance and enrollment from anywhere.</p>
+  <a class="btn gold" href="{{ url_for('login') }}">Student &amp; faculty login</a>
+  <a class="btn ghostw" href="{{ url_for('page_admissions') }}">Apply for 2026–27</a>
+</div></section>
+
+<div class="band">
+  <div><b>5 programmes</b><span>BBA · BCA · B.Com. · B.Sc.</span></div>
+  <div><b>6 semesters</b><span>Three-year degree</span></div>
+  <div><b>Online results</b><span>Marks and grades</span></div>
+  <div><b>Live attendance</b><span>Subject-wise percentage</span></div>
+</div>
+
+<section class="section">
+  <h2>Explore Nalanda Campus</h2>
+  <div class="tiles">
+    {% for icon, name, slug, blurb in tiles %}
+    <a class="tile" href="{{ url_for('page_' ~ slug) }}"><span class="ti" aria-hidden="true">{{ icon }}</span><b>{{ name }}</b><small>{{ blurb }}</small></a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if programmes %}
+<section class="section" id="programmes">
+  <h2>Our programmes</h2>
+  <div class="cards">
+    {% for c in programmes %}
+    <article class="fcard"><h3>{{ c.course_name }}</h3><p>{{ c.department }}</p><ul class="chips"><li>{{ c.duration_years }} years</li><li>{{ c.total_semesters }} semesters</li></ul></article>
+    {% endfor %}
+  </div>
+  <p><a href="{{ url_for('page_courses') }}">See the subjects for every semester →</a></p>
+</section>
+{% endif %}
+
+<section class="section" id="about">
+  <h2>About the campus</h2>
+  <p>Nalanda Campus is a college of science, commerce and management where records live in the cloud instead of in registers. The portal is the Cloud-Based Student Management System: one secure place for student details, subject enrollment, internal and external marks, and daily attendance. <a href="{{ url_for('page_about') }}">Read more about us</a>.</p>
+  <div class="cards">
+    <div class="fcard"><h3>Online results</h3><p>Internal and external marks are added once, and the total and grade are worked out automatically.</p></div>
+    <div class="fcard"><h3>Attendance tracking</h3><p>Faculty mark attendance subject by subject. Students see their percentage, with a warning below 75%.</p></div>
+    <div class="fcard"><h3>Secure access</h3><p>Every student signs in with their own ID. Students can see only their own records.</p></div>
+    <div class="fcard"><h3>Ask Panini</h3><p>Our assistant answers students’ questions about marks, attendance and subjects, any time.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Coming up</h2>
+  <div class="events">
+    {% for day, mon, title, text in events %}
+    <article class="event"><div class="date"><b>{{ day }}</b><span>{{ mon }}</span></div><div><h3>{{ title }}</h3><p>{{ text }}</p></div></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="campus">
+  <h2>Our campus</h2>
+  <figure class="campus"><img src="{{ url_for('static', filename=campus) }}" alt="The Nalanda Campus main building and grounds"><figcaption>Nalanda Campus, home of science, commerce and management studies.</figcaption></figure>
+</section>
+
+<section class="section" id="notices">
+  <h2>Notice board</h2>
+  <ul class="notices">
+    {% for date, text, who in notices %}
+    <li><time>{{ date }}</time><span>{{ text }}{% if loop.first %}<span class="new">NEW</span>{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ url_for('page_notices') }}">See all notices →</a></p>
+</section>
+
+<section class="cta-band">
+  <div><h2>Ready to join Nalanda Campus?</h2><p>Admissions for 2026–27 are open. Send us an enquiry and we will guide you through every step.</p></div>
+  <div><a class="btn gold" href="{{ url_for('page_admissions') }}">How to apply</a> <a class="btn ghostw" href="{{ url_for('contact') }}">Contact us</a></div>
+</section>
+{% endblock %}

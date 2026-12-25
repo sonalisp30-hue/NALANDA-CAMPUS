@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Nalanda Campus{% endblock %} | Nalanda Campus</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro dd(label, items) %}<div class="dd"><button type="button" class="ddb" aria-expanded="false">{{ label }}<span class="car" aria-hidden="true"> ▾</span></button><div class="ddm">{% for ep, text in items %}<a href="{{ url_for(ep) }}">{{ text }}</a>{% endfor %}</div></div>{% endmacro %}
+<div class="util"><span>Admissions open 2026–27 · info@nalandacampus.example</span><span><a href="{{ url_for('page_notices') }}">Notices</a> · <a href="{{ url_for('contact') }}">Contact us</a></span></div>
+<header class="site-head">
+  <a class="logo" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="Nalanda Campus logo"><span><b>Nalanda Campus</b><small>College of Science, Commerce &amp; Management</small></span></a>
+  <button id="nav-toggle" class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Main">
+  {% if session.uid %}
+    {% if session.role == 'admin' %}
+      <a href="{{ url_for('overview') }}">Overview</a>
+      <a href="{{ url_for('students') }}">Students</a>
+      <a href="{{ url_for('enrollment') }}">Enrollment</a>
+      <a href="{{ url_for('marks') }}">Marks</a>
+      <a href="{{ url_for('attendance') }}">Attendance</a>
+      <a href="{{ url_for('catalog') }}">Catalog</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+      <a href="{{ url_for('messages') }}">Messages</a>
+      <a href="{{ url_for('approvals') }}">Approvals</a>
+    {% elif session.role == 'faculty' %}
+      <a href="{{ url_for('overview') }}">Overview</a>
+      <a href="{{ url_for('marks') }}">Marks</a>
+      <a href="{{ url_for('attendance') }}">Attendance</a>
+      <a href="{{ url_for('contact') }}">Contact us</a>
+    {% else %}
+      <a href="{{ url_for('me') }}">My records</a>
+      <a href="{{ url_for('page_exams') }}">Exam info</a>
+      <a href="{{ url_for('contact') }}">Contact us</a>
+    {% endif %}
+    <a class="cta" href="{{ url_for('logout') }}">Sign out</a>
+  {% else %}
+    <a href="{{ url_for('home') }}">Home</a>
+    {{ dd('About', [('page_about','About us'),('page_notices','Notices')]) }}
+    {{ dd('Academics', [('page_courses','Courses'),('page_exams','Exam info')]) }}
+    {{ dd('Admissions', [('page_admissions','How to apply'),('page_scholarships','Scholarship info')]) }}
+    {{ dd('Opportunities', [('page_careers','Careers'),('page_internships','Internships'),('page_bootcamps','Bootcamps')]) }}
+    <a href="{{ url_for('contact') }}">Contact us</a>
+    <a href="{{ url_for('signup') }}">Sign up</a>
+    <a class="cta" href="{{ url_for('login') }}">Portal login</a>
+  {% endif %}
+  </nav>
+</header>
+{% if session.uid %}<div class="portal">{{ {'admin': 'Administrator portal', 'faculty': 'Faculty portal'}.get(session.role, 'Student portal') }}</div>{% endif %}
+{% block main %}
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+<button id="chat-teaser" class="chat-teaser" type="button" hidden>Hi, I’m Panini! Ask me anything about the college.</button>
+<button id="chat-open" class="chat-open" type="button" aria-label="Chat with Panini" aria-expanded="false" aria-controls="chat-panel"><img src="{{ url_for('static', filename='panini.svg') }}" alt=""></button>
+<section id="chat-panel" class="chat-panel" role="dialog" aria-label="Chat with Panini" hidden data-greeting="{{ panini.greeting }}" data-chips='{{ panini.chips|tojson }}' data-avatar="{{ url_for('static', filename='panini.svg') }}">
+  <header>
+    <img src="{{ url_for('static', filename='panini.svg') }}" alt="">
+    <div class="who"><b>Panini</b><small><span class="dot"></span>Campus assistant</small></div>
+    <button id="chat-close" type="button" aria-label="Close chat">×</button>
+  </header>
+  <div id="chat-log" role="log" aria-live="polite"></div>
+  <div id="chat-chips"></div>
+  <form id="chat-form" autocomplete="off">
+    <input id="chat-input" maxlength="500" placeholder="Type your question…" aria-label="Your question">
+    <button class="btn">Send</button>
+  </form>
+  <p class="meta">{{ panini.note }}</p>
+</section>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div><b>Nalanda Campus</b><br>College of Science, Commerce &amp; Management<br>Pune, Maharashtra</div>
+    <div><b>Explore</b><a href="{{ url_for('page_courses') }}">Courses</a><a href="{{ url_for('page_admissions') }}">Admissions</a><a href="{{ url_for('page_scholarships') }}">Scholarships</a><a href="{{ url_for('page_exams') }}">Exam info</a></div>
+    <div><b>Opportunities</b><a href="{{ url_for('page_careers') }}">Careers</a><a href="{{ url_for('page_internships') }}">Internships</a><a href="{{ url_for('page_bootcamps') }}">Bootcamps</a><a href="{{ url_for('contact') }}">Contact us</a></div>
+    <div><b>Get in touch</b>info@nalandacampus.example<br>020-0000-0000<br>Mon to Sat, 9:00 to 17:00</div>
+  </div>
+  <p class="foot-note">Cloud-Based Student Management System · Mini project, S.Y. B.Sc. Computer Science 2026–27 · Page content is sample text for demonstration.</p>
+</footer>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+<script src="{{ url_for('static', filename='assistant.js') }}"></script>
+</body>
+</html>

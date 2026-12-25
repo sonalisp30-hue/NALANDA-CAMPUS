@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Catalog{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Add a course</h2>
+  <form method="post" action="{{ url_for('add_course') }}">
+    <div class="row">
+      <label>Course ID<input name="course_id" placeholder="C02" required></label>
+      <label>Course name<input name="course_name" required></label>
+      <label>Department<input name="department" required></label>
+    </div>
+    <div class="row">
+      <label>Duration (years)<input name="duration_years" type="number" min="1" max="6" value="3" required></label>
+      <label>Total semesters<input name="total_semesters" type="number" min="1" max="12" value="6" required></label>
+    </div>
+    <button class="btn">Add course</button>
+  </form>
+</div>
+<div class="panel scroll">
+  <table>
+    <tr><th>ID</th><th>Course</th><th>Department</th><th class="num">Years</th><th class="num">Semesters</th><th></th></tr>
+    {% for c in courses %}<tr><td>{{ c.course_id }}</td><td>{{ c.course_name }}</td><td>{{ c.department }}</td><td class="num">{{ c.duration_years }}</td><td class="num">{{ c.total_semesters }}</td>
+      <td><form method="post" action="{{ url_for('delete_course', cid=c.course_id) }}" data-confirm="Remove course {{ c.course_name }}?"><button class="btn sm del">Remove</button></form></td></tr>
+    {% else %}<tr><td colspan="6" class="empty">No courses yet.</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="panel">
+  <h2>Add a subject</h2>
+  <form method="post" action="{{ url_for('add_subject') }}">
+    <div class="row">
+      <label>Subject ID<input name="subject_id" placeholder="SUB06" required></label>
+      <label>Subject name<input name="subject_name" required></label>
+      <label>Course<select name="course_id">{% for c in courses %}<option value="{{ c.course_id }}">{{ c.course_name }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="row">
+      <label>Semester<input name="semester" type="number" min="1" max="12" value="4" required></label>
+      <label>Credits<input name="credits" type="number" min="1" max="10" value="4" required></label>
+      <label>Type<select name="subject_type"><option>Theory</option><option>Practical</option></select></label>
+    </div>
+    <button class="btn">Add subject</button>
+  </form>
+</div>
+<div class="panel scroll">
+  <table>
+    <tr><th>ID</th><th>Subject</th><th>Course</th><th class="num">Sem</th><th class="num">Credits</th><th>Type</th><th></th></tr>
+    {% for s in subjects %}<tr><td>{{ s.subject_id }}</td><td>{{ s.subject_name }}</td><td>{{ s.course_name }}</td><td class="num">{{ s.semester }}</td><td class="num">{{ s.credits }}</td><td>{{ s.subject_type }}</td>
+      <td><form method="post" action="{{ url_for('delete_subject', sid=s.subject_id) }}" data-confirm="Remove {{ s.subject_name }}? Its enrollments, marks and attendance are removed too."><button class="btn sm del">Remove</button></form></td></tr>
+    {% else %}<tr><td colspan="7" class="empty">No subjects yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

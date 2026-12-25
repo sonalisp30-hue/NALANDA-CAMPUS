@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+{% if not kind %}
+<div class="panel">
+  <h2>Create an account</h2>
+  <p>Choose who you are. The administrator checks every request. Once it is approved you can sign in.</p>
+  <div class="cards">
+    <article class="fcard"><h3>I am a student</h3><p>See your marks, grades and attendance, enroll in subjects and ask Panini for help.</p><a class="btn" href="{{ url_for('signup_form', kind='student') }}">Student sign up</a></article>
+    <article class="fcard"><h3>I am faculty</h3><p>Enter marks and mark attendance for your classes.</p><a class="btn" href="{{ url_for('signup_form', kind='faculty') }}">Faculty sign up</a></article>
+  </div>
+  <p class="meta">Already approved? <a href="{{ url_for('login') }}">Sign in</a>.</p>
+</div>
+{% else %}
+<form method="post" class="panel">
+  <h2>{{ 'Student' if kind == 'student' else 'Faculty' }} sign up</h2>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="row">
+    <label>First name<input name="first_name" value="{{ f.first_name }}" maxlength="30" autocomplete="given-name" required></label>
+    <label>Last name<input name="last_name" value="{{ f.last_name }}" maxlength="30" autocomplete="family-name" required></label>
+  </div>
+  <div class="row">
+    <label>Email (you will sign in with this)<input name="email" type="email" value="{{ f.email }}" maxlength="60" autocomplete="email" required></label>
+    <label>Phone (10 digits)<input name="phone" inputmode="numeric" value="{{ f.phone }}" maxlength="10" autocomplete="tel" required></label>
+  </div>
+  {% if kind == 'student' %}
+  <div class="row">
+    <label>Date of birth<input name="date_of_birth" type="date" value="{{ f.date_of_birth }}" required></label>
+    <label>Gender<select name="gender">{% for c, wd in [('F','Female'),('M','Male'),('O','Other')] %}<option value="{{ c }}" {{ 'selected' if f.gender == c }}>{{ wd }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="row">
+    <label>Course<select name="course_id">{% for c in courses %}<option value="{{ c.course_id }}" {{ 'selected' if f.course_id == c.course_id }}>{{ c.course_name }}</option>{% endfor %}</select></label>
+    <label>Semester<select name="semester">{% for n in range(1, 7) %}<option {{ 'selected' if f.semester == n|string }}>{{ n }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="row">
+    <label>Address<input name="address" value="{{ f.address }}" maxlength="100" autocomplete="street-address" required></label>
+    <label>City<input name="city" value="{{ f.city }}" maxlength="30" autocomplete="address-level2" required></label>
+  </div>
+  {% else %}
+  <label>Department<input name="department" value="{{ f.department }}" maxlength="40" placeholder="Computer Science" required></label>
+  {% endif %}
+  <div class="row">
+    <label>Password (at least 8 characters)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+    <label>Confirm password<input name="password2" type="password" minlength="8" autocomplete="new-password" required></label>
+  </div>
+  <button class="btn">Send sign-up request</button>
+  <a class="btn line" href="{{ url_for('signup') }}">Back</a>
+  <p class="meta">Your Student ID or Faculty ID is given when the administrator approves you. Until then you cannot sign in.</p>
+</form>
+{% endif %}
+{% endblock %}

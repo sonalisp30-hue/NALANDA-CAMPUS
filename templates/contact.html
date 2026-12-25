@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Contact us{% endblock %}
+{% block main %}
+<section class="page-hero"><div>
+  <p class="crumbs"><a href="{{ url_for('home') }}">Home</a> / Contact us</p>
+  <h1>Contact us</h1><p>Questions about admissions, exams, scholarships, careers or bootcamps? Write to us and the college office will reply.</p>
+</div></section>
+<div class="inner">
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  <div class="two">
+    <form method="post" class="panel">
+      <h2>Send a message</h2>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="row">
+        <label>Your name<input name="name" value="{{ f.name }}" maxlength="60" required></label>
+        <label>Email<input name="email" type="email" value="{{ f.email }}" maxlength="60" required></label>
+      </div>
+      <label>Subject<input name="subject" value="{{ f.subject }}" maxlength="100" required></label>
+      <label>Message<textarea name="message" rows="6" maxlength="1000" required>{{ f.message }}</textarea></label>
+      <button class="btn">Send message</button>
+    </form>
+    <div>
+      <div class="fcard"><h3>Address</h3><p>Nalanda Campus<br>College of Science, Commerce &amp; Management<br>Pune, Maharashtra</p></div>
+      <div class="fcard"><h3>Email</h3><p>info@nalandacampus.example</p></div>
+      <div class="fcard"><h3>Phone</h3><p>020-0000-0000<br>Mon to Sat, 9:00 to 17:00</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

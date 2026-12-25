@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="panel scroll">
+  <h2>Student report</h2>
+  {% include 'summary_table.html' %}
+  <a class="btn" href="{{ url_for('reports_csv') }}">Download as CSV</a>
+  <a class="btn line" href="{{ url_for('backup') }}">Download full backup (ZIP)</a>
+  <p class="meta">The backup has every table as a CSV file. Passwords are never included.</p>
+</div>
+{% endblock %}

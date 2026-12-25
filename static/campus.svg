@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa3e0"/><stop offset="1" stop-color="#e6f0fc"/></linearGradient><linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9f5a"/><stop offset="1" stop-color="#3f7a45"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<circle cx="1010" cy="95" r="120" fill="url(#sun)"/><circle cx="1010" cy="95" r="40" fill="#f6c945"/>
+<g fill="#fff" opacity=".92" transform="translate(150 90) scale(1.1)"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="14" cy="-24" rx="40" ry="30"/><ellipse cx="46" cy="-8" rx="30" ry="20"/></g>
+<g fill="#fff" opacity=".92" transform="translate(430 60) scale(0.8)"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="14" cy="-24" rx="40" ry="30"/><ellipse cx="46" cy="-8" rx="30" ry="20"/></g>
+<g fill="#fff" opacity=".92" transform="translate(700 110) scale(0.9)"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="14" cy="-24" rx="40" ry="30"/><ellipse cx="46" cy="-8" rx="30" ry="20"/></g>
+<g fill="#fff" opacity=".92" transform="translate(1120 200) scale(0.7)"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="14" cy="-24" rx="40" ry="30"/><ellipse cx="46" cy="-8" rx="30" ry="20"/></g>
+<g fill="#fff" opacity=".92" transform="translate(60 230) scale(0.6)"><ellipse cx="0" cy="0" rx="70" ry="22"/><ellipse cx="-34" cy="-14" rx="34" ry="24"/><ellipse cx="14" cy="-24" rx="40" ry="30"/><ellipse cx="46" cy="-8" rx="30" ry="20"/></g>
+<path d="M0 360 Q200 300 380 350 T760 340 T1200 330 V430 H0Z" fill="#9cc7a4"/>
+<rect y="405" width="1200" height="115" fill="url(#grass)"/>
+<polygon points="790,405 850,405 930,520 710,520" fill="#e8dcc0"/>
+<rect x="520" y="290" width="170" height="125" fill="#f3e6c8" stroke="#b9a77c" stroke-width="2"/>
+<rect x="512" y="280" width="186" height="14" fill="#14284b"/>
+<rect x="536" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="574" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="612" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="650" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="536" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="574" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="612" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="650" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="950" y="290" width="170" height="125" fill="#f3e6c8" stroke="#b9a77c" stroke-width="2"/>
+<rect x="942" y="280" width="186" height="14" fill="#14284b"/>
+<rect x="966" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1004" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1042" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1080" y="310" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="966" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1004" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1042" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="1080" y="355" width="24" height="30" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<rect x="690" y="235" width="260" height="180" fill="#f7edd2" stroke="#b9a77c" stroke-width="2"/>
+<polygon points="676,238 820,172 964,238" fill="#14284b"/>
+<polygon points="700,238 820,184 940,238" fill="#1f4c8f"/>
+<circle cx="820" cy="214" r="15" fill="#fff" stroke="#d4a017" stroke-width="3"/><path d="M820 214V204M820 214L827 218" stroke="#14284b" stroke-width="2" fill="none"/>
+<rect x="690" y="244" width="260" height="22" fill="#14284b"/><text x="820" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#f6d77a" letter-spacing="2">NALANDA CAMPUS</text>
+<rect x="706" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="746" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="786" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="826" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="866" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="906" y="270" width="16" height="130" fill="#fffaf0" stroke="#b9a77c" stroke-width="1.5"/>
+<rect x="796" y="340" width="48" height="68" rx="24" fill="#14284b"/><rect x="814" y="352" width="12" height="56" fill="#d4a017"/>
+<rect x="676" y="400" width="288" height="8" fill="#d8cba8"/><rect x="664" y="408" width="312" height="8" fill="#c9bb94"/>
+<rect x="796" y="120" width="48" height="60" fill="#f7edd2" stroke="#b9a77c" stroke-width="2"/>
+<path d="M790 122Q820 70 850 122Z" fill="#d4a017"/>
+<line x1="820" y1="72" x2="820" y2="30" stroke="#555" stroke-width="3"/><polygon points="820,30 856,40 820,50" fill="#e55b2d"/>
+<rect x="810" y="134" width="20" height="26" fill="#5b86c4" stroke="#14284b" stroke-width="1.5"/>
+<g transform="translate(440 372) scale(1.05)"><rect x="-6" y="0" width="12" height="44" fill="#6b4a2b"/><circle cx="0" cy="-8" r="34" fill="#2f7a3b"/><circle cx="-22" cy="8" r="24" fill="#3a8a46"/><circle cx="22" cy="8" r="24" fill="#3a8a46"/></g>
+<g transform="translate(1160 372) scale(1.1)"><rect x="-6" y="0" width="12" height="44" fill="#6b4a2b"/><circle cx="0" cy="-8" r="34" fill="#2f7a3b"/><circle cx="-22" cy="8" r="24" fill="#3a8a46"/><circle cx="22" cy="8" r="24" fill="#3a8a46"/></g>
+<g transform="translate(620 392) scale(0.7)"><rect x="-6" y="0" width="12" height="44" fill="#6b4a2b"/><circle cx="0" cy="-8" r="34" fill="#2f7a3b"/><circle cx="-22" cy="8" r="24" fill="#3a8a46"/><circle cx="22" cy="8" r="24" fill="#3a8a46"/></g>
+<g transform="translate(1050 392) scale(0.75)"><rect x="-6" y="0" width="12" height="44" fill="#6b4a2b"/><circle cx="0" cy="-8" r="34" fill="#2f7a3b"/><circle cx="-22" cy="8" r="24" fill="#3a8a46"/><circle cx="22" cy="8" r="24" fill="#3a8a46"/></g>
+<g transform="translate(300 395) scale(0.85)"><rect x="-6" y="0" width="12" height="44" fill="#6b4a2b"/><circle cx="0" cy="-8" r="34" fill="#2f7a3b"/><circle cx="-22" cy="8" r="24" fill="#3a8a46"/><circle cx="22" cy="8" r="24" fill="#3a8a46"/></g>
+<ellipse cx="640" cy="414" rx="26" ry="10" fill="#2f7a3b"/>
+<ellipse cx="990" cy="414" rx="26" ry="10" fill="#2f7a3b"/>
+</svg>

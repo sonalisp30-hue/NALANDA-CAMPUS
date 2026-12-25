@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Approvals{% endblock %}
+{% block content %}
+<div class="panel scroll">
+  <h2>Sign-up requests waiting for approval</h2>
+  <table>
+    <tr><th>Type</th><th>Name</th><th>Email</th><th>Phone</th><th>Details</th><th>Requested</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="g">{{ r.role|capitalize }}</td><td>{{ r.first_name }} {{ r.last_name }}</td><td>{{ r.email }}</td><td>{{ r.phone }}</td>
+      <td>{% if r.role == 'student' %}{{ r.course_id }}, semester {{ r.semester }}, {{ r.city }}{% else %}{{ r.department }}{% endif %}</td>
+      <td>{{ r.created_at }}</td>
+      <td class="acts">
+        <form method="post" action="{{ url_for('approve', rid=r.request_id) }}"><button class="btn sm">Approve</button></form>
+        <form method="post" action="{{ url_for('reject', rid=r.request_id) }}" data-confirm="Reject and delete this request?"><button class="btn sm del">Reject</button></form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7" class="empty">No requests waiting. New sign-ups appear here.</td></tr>{% endfor %}
+  </table>
+  <p class="meta">Approving a student creates their record, enrolls them in their semester’s subjects and gives them a Student ID. Approving faculty gives them a Faculty ID and access to Marks and Attendance.</p>
+</div>
+{% endblock %}

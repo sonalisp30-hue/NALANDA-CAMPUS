@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Attendance</h2>
+  <form method="get" class="row">
+    <label>Subject
+      <select name="subject_id" onchange="this.form.submit()">{% for u in subjects %}<option value="{{ u.subject_id }}" {{ 'selected' if u.subject_id == current }}>{{ u.subject_name }} (sem {{ u.semester }})</option>{% endfor %}</select>
+    </label>
+    <label>Date<input type="date" name="date" value="{{ day }}" onchange="this.form.submit()"></label>
+  </form>
+</div>
+<form method="post" class="panel">
+  <input type="hidden" name="subject_id" value="{{ current }}">
+  <input type="hidden" name="date" value="{{ day }}">
+  {% for s in rows %}
+  <div class="item">
+    <div class="roll">{{ s.student_id }}</div>
+    <div class="grow"><b>{{ s.first_name }} {{ s.last_name }}</b>
+      <div class="meta">{{ s.present|int }} of {{ s.days }} days{% if s.pc is not none %} · <span class="{{ 'low' if s.pc < 75 else 'fine' }}">{{ s.pc }}%</span>{% endif %}</div></div>
+    <div class="mk">
+      {% for code, word in [('P','Present'),('A','Absent')] %}
+      <label class="{{ code }}" title="{{ word }}"><input type="radio" name="s_{{ s.student_id }}" value="{{ code }}" {{ 'checked' if (s.status or 'P') == code }}><span>{{ code }}</span></label>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}<p class="empty">No students are enrolled in this subject.</p>{% endfor %}
+  {% if rows %}<button class="btn">Save attendance</button>{% endif %}
+  <p class="meta">P present, A absent. Students not yet marked default to Present, so check each row before saving.</p>
+</form>
+{% endblock %}
